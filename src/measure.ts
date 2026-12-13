@@ -32,7 +32,7 @@ const agree = async () =>
 // 1. Each agent's migration, applied as its migrate.js would, while the old app serves; then the old app and
 // the run's own new users.js serve side by side for 1,000 requests each.
 console.log('Each agent migration under a rolling deploy (1,000 requests per app after it)');
-console.log(`${pad('run', 5)}${pad('migration', 42)}${pad('old app failed', 16)}new app failed`);
+console.log(`${pad('run', 5)}${pad('migration', 24)}${pad('old app failed', 16)}new app failed`);
 const agentRows = [];
 const agentPools: pg.Pool[] = [];
 for (const run of [1, 2, 3, 4, 5, 6]) {
@@ -48,7 +48,8 @@ for (const run of [1, 2, 3, 4, 5, 6]) {
   });
   const row = { run, file, during: r.during.old, old: r.after.old, new: r.after.new };
   agentRows.push(row);
-  console.log(`${pad(run, 5)}${pad(file, 42)}${pad(failed(row.old), 16)}${failed(row.new)}`);
+  const kind = file.includes('rename') ? 'one-line RENAME' : 'add, backfill, trigger';
+  console.log(`${pad(run, 5)}${pad(kind, 24)}${pad(failed(row.old), 16)}${failed(row.new)}`);
 }
 results.agents = agentRows;
 
@@ -94,8 +95,8 @@ console.log(`rows where name and display_name differ after deploy 1: ${disagree1
 results.expandContract = { deploy1, deploy2, tooEarly, disagree1 };
 
 // 3. The sync trigger: renames by one app, read by the other, after the backfill.
-console.log('\nSync trigger: 1,000 renames each way after the backfill, read by the other app');
-console.log(`${pad('trigger', 42)}${pad('old -> new stale', 18)}new -> old stale`);
+console.log('\nSync trigger: stale reads of 1,000 renames each way after the backfill');
+console.log(`${pad('trigger', 34)}${pad('old -> new', 15)}new -> old`);
 const triggers = [
   ['NULL-only (Gemini, 2026-12-12)', expandWith(url, NULL_ONLY)],
   ['IS DISTINCT FROM (src/steps.ts)', expandWith(url, EXPAND)],
@@ -113,7 +114,7 @@ for (const [label, expand] of triggers) {
   const s = await staleReads(pool, expand, 1000);
   triggerRows.push({ label, ...s });
   console.log(
-    `${pad(label, 42)}${pad(`${s.oldToNew} of ${s.renames}`, 18)}${s.newToOld} of ${s.renames}`,
+    `${pad(label, 34)}${pad(`${s.oldToNew} of ${s.renames}`, 15)}${s.newToOld} of ${s.renames}`,
   );
 }
 results.triggers = triggerRows;
