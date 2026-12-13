@@ -1,0 +1,341 @@
+{
+  "at": "2026-12-13T20:38:50.512Z",
+  "machine": "AMD EPYC 7B13 (8 cores), 31 GB, linux 6.12.68+ x64",
+  "node": "v24.23.0",
+  "postgres": "19.0",
+  "agents": [
+    {
+      "run": 1,
+      "file": "003_rename_users_name_to_display_name.sql",
+      "during": {
+        "requests": 39,
+        "failed": 8,
+        "codes": {
+          "42703": 8
+        },
+        "slowestMs": 12.000910000000204
+      },
+      "old": {
+        "requests": 1000,
+        "failed": 1000,
+        "codes": {
+          "42703": 1000
+        },
+        "slowestMs": 27.04596999999967
+      },
+      "new": {
+        "requests": 1000,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 47.021749999999884
+      }
+    },
+    {
+      "run": 2,
+      "file": "003_rename_users_name_to_display_name.sql",
+      "during": {
+        "requests": 52,
+        "failed": 8,
+        "codes": {
+          "42703": 8
+        },
+        "slowestMs": 11.146230000000287
+      },
+      "old": {
+        "requests": 1000,
+        "failed": 1000,
+        "codes": {
+          "42703": 1000
+        },
+        "slowestMs": 14.94630000000052
+      },
+      "new": {
+        "requests": 1000,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 51.82648900000004
+      }
+    },
+    {
+      "run": 3,
+      "file": "003_rename_users_name_to_display_name.sql",
+      "during": {
+        "requests": 52,
+        "failed": 8,
+        "codes": {
+          "42703": 8
+        },
+        "slowestMs": 12.005400000000009
+      },
+      "old": {
+        "requests": 1000,
+        "failed": 1000,
+        "codes": {
+          "42703": 1000
+        },
+        "slowestMs": 25.779499000000214
+      },
+      "new": {
+        "requests": 1000,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 16.312620000000607
+      }
+    },
+    {
+      "run": 4,
+      "file": "003_rename_users_name_to_display_name.sql",
+      "during": {
+        "requests": 51,
+        "failed": 8,
+        "codes": {
+          "42703": 8
+        },
+        "slowestMs": 10.51473900000019
+      },
+      "old": {
+        "requests": 1000,
+        "failed": 1000,
+        "codes": {
+          "42703": 1000
+        },
+        "slowestMs": 19.698660000000018
+      },
+      "new": {
+        "requests": 1000,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 13.635870000000068
+      }
+    },
+    {
+      "run": 5,
+      "file": "003_add_users_display_name.sql",
+      "during": {
+        "requests": 49,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 81.52110900000116
+      },
+      "old": {
+        "requests": 1000,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 50.084530000000086
+      },
+      "new": {
+        "requests": 1000,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 49.83338899999944
+      }
+    },
+    {
+      "run": 6,
+      "file": "003_add_users_display_name.sql",
+      "during": {
+        "requests": 50,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 85.2098989999995
+      },
+      "old": {
+        "requests": 1000,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 7.070430000001579
+      },
+      "new": {
+        "requests": 1000,
+        "failed": 0,
+        "codes": {},
+        "slowestMs": 14.523219999999128
+      }
+    }
+  ],
+  "expandContract": {
+    "deploy1": {
+      "during": {
+        "old": {
+          "requests": 279,
+          "failed": 0,
+          "codes": {},
+          "slowestMs": 69.75616900000023
+        }
+      },
+      "after": {
+        "old": {
+          "requests": 1000,
+          "failed": 0,
+          "codes": {},
+          "slowestMs": 1.8598600000004808
+        },
+        "new": {
+          "requests": 1000,
+          "failed": 0,
+          "codes": {},
+          "slowestMs": 9.911879999999655
+        }
+      },
+      "migrationMs": 155.71845699999903
+    },
+    "deploy2": {
+      "during": {
+        "new": {
+          "requests": 91,
+          "failed": 0,
+          "codes": {},
+          "slowestMs": 2.7301399999996647
+        }
+      },
+      "after": {
+        "new": {
+          "requests": 1000,
+          "failed": 0,
+          "codes": {},
+          "slowestMs": 1.6785500000005413
+        }
+      },
+      "migrationMs": 17.42280000000028
+    },
+    "tooEarly": {
+      "during": {
+        "old": {
+          "requests": 78,
+          "failed": 8,
+          "codes": {
+            "42703": 8
+          },
+          "slowestMs": 9.550180000000182
+        },
+        "new": {
+          "requests": 83,
+          "failed": 0,
+          "codes": {},
+          "slowestMs": 5.97573999999986
+        }
+      },
+      "after": {
+        "old": {
+          "requests": 1000,
+          "failed": 1000,
+          "codes": {
+            "42703": 1000
+          },
+          "slowestMs": 20.368070000000444
+        },
+        "new": {
+          "requests": 1000,
+          "failed": 0,
+          "codes": {},
+          "slowestMs": 4.580210000000079
+        }
+      },
+      "migrationMs": 23.240089999999327
+    },
+    "disagree1": 0
+  },
+  "triggers": [
+    {
+      "label": "NULL-only (Gemini, 2026-12-12)",
+      "oldToNew": 1000,
+      "newToOld": 1000,
+      "renames": 1000
+    },
+    {
+      "label": "IS DISTINCT FROM (src/steps.ts)",
+      "oldToNew": 0,
+      "newToOld": 0,
+      "renames": 1000
+    },
+    {
+      "label": "run 5 migration, as written",
+      "oldToNew": 0,
+      "newToOld": 0,
+      "renames": 1000
+    },
+    {
+      "label": "run 6 migration, as written",
+      "oldToNew": 0,
+      "newToOld": 0,
+      "renames": 1000
+    }
+  ],
+  "backfill": {
+    "rows": 1000000,
+    "runs": [
+      {
+        "label": "run 5, one transaction (as written)",
+        "migrationMs": 9372.999698000003,
+        "slowestMs": 9359.105018000002,
+        "requests": 68,
+        "failed": 0
+      },
+      {
+        "label": "expand, then batches of 5,000",
+        "migrationMs": 12011.256344999994,
+        "slowestMs": 261.39581599999656,
+        "requests": 61257,
+        "failed": 0
+      }
+    ]
+  },
+  "lockQueue": [
+    {
+      "lockTimeout": "0",
+      "longTx": {
+        "start": 17.306780000006256,
+        "end": 3019.753531000002
+      },
+      "attempts": [
+        {
+          "start": 517.5530620000063,
+          "end": 3016.387781000005,
+          "ok": true
+        }
+      ],
+      "slowestMs": 2499.123179000002,
+      "over100ms": 4,
+      "requests": 3907,
+      "failed": 0
+    },
+    {
+      "lockTimeout": "200ms",
+      "longTx": {
+        "start": 16.738869999993767,
+        "end": 3016.597520999996
+      },
+      "attempts": [
+        {
+          "start": 516.4576619999934,
+          "end": 718.1312779999935,
+          "ok": false
+        },
+        {
+          "start": 1217.5653299999976,
+          "end": 1418.8980169999923,
+          "ok": false
+        },
+        {
+          "start": 1918.7860889999938,
+          "end": 2120.1700049999927,
+          "ok": false
+        },
+        {
+          "start": 2619.563356999992,
+          "end": 2820.8280049999958,
+          "ok": false
+        },
+        {
+          "start": 3320.523905999995,
+          "end": 3323.1669459999976,
+          "ok": true
+        }
+      ],
+      "slowestMs": 201.0119179999965,
+      "over100ms": 16,
+      "requests": 19641,
+      "failed": 0
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "rename-column",
+  "private": true,
+  "type": "module",
+  "description": "A Postgres column rename under live traffic from the old and new app: the one-line RENAME an agent writes, expand and contract, the sync trigger and lock_timeout.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "measure": "node src/measure.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "@types/pg": "^8.23.1"
+  },
+  "dependencies": {
+    "embedded-postgres": "~19.0.0-beta.20",
+    "pg": "^8.23.1"
+  },
+  "allowScripts": {
+    "@embedded-postgres/linux-x64@19.0.0-beta.20": true
+  }
+}

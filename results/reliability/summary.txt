@@ -1,0 +1,2 @@
+test/lock-timeout.test.ts, 50 runs in a row: pass 50, fail 0
+npm test (18 tests), 10 runs in a row: pass 10, fail 0
