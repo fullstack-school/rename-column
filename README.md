@@ -10,14 +10,14 @@ Each agent migration under a rolling deploy (1,000 requests per app after it)
 run  migration               old app failed  new app failed
 1    one-line RENAME         1000 of 1000    0 of 1000
 …
+5    add, backfill, trigger  0 of 1000       0 of 1000
 6    add, backfill, trigger  0 of 1000       0 of 1000
 
-
+Expand and contract (1,000 requests per app after each step)
 step                                           old app failed  new app failed
 deploy 1: expand, backfill, roll out new app   0 of 1000       0 of 1000
 deploy 2: drop name (old app gone)             not running     0 of 1000
 drop name while the old app still runs         1000 of 1000    0 of 1000
-rows where name and display_name differ after deploy 1: 0
 …
 ```
 
